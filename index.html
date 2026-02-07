@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+#start {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 16px 26px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #b30000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.rose {
+    width: 90px;
+    height: 90px;
+    position: absolute;
+    perspective: 1000px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.rose.flipped .card {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backface-visibility: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.front {
+    background: #ff4d4d;
+    font-size: 42px;
+}
+
+.back {
+    background: #ffffff;
+    color: #b30000;
+    font-size: 14px;
+    padding: 10px;
+    transform: rotateY(180deg);
+}
+</style>
+</head>
+<body>
+
+<div id="start">Uru, click here for Happy Rose Day</div>
+
+<script>
+const compliments = [
+  "You have a beautiful smile",
+  "You make everything brighter",
+  "You are truly special",
+  "Your kindness is rare",
+  "You bring calm and happiness",
+  "You are effortlessly wonderful",
+  "You are someone to admire",
+  "You make moments memorable"
+];
+
+document.getElementById("start").onclick = function () {
+    this.style.display = "none";
+    const total = Math.floor(Math.random() * 4) + 5;
+
+    for (let i = 0; i < total; i++) {
+        const rose = document.createElement("div");
+        rose.className = "rose";
+        rose.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        rose.style.top = Math.random() * (window.innerHeight - 100) + "px";
+
+        rose.innerHTML = `
+          <div class="card">
+            <div class="front">🌹</div>
+            <div class="back">${compliments[i % compliments.length]}</div>
+          </div>
+        `;
+
+        rose.onclick = function () {
+            rose.classList.toggle("flipped");
+        };
+
+        document.body.appendChild(rose);
+    }
+};
+</script>
+
+</body>
+</html>
